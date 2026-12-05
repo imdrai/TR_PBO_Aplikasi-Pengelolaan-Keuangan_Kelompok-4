@@ -144,3 +144,14 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- data dummy transaksi 
+INSERT INTO `transaksi` (`tanggal`, `jenis`, `id_kategori`, `jumlah`, `keterangan`, `id_user`) VALUES
+('2026-12-01', 'PEMASUKAN', 2, 10000000.00, 'Modal awal bulan Desember', 1),
+('2026-12-01', 'PENGELUARAN', 3, 3500000.00, 'Kulakan barang dagangan minggu 1', 1),
+('2026-12-02', 'PEMASUKAN', 1, 1250000.00, 'Penjualan harian toko', 1),
+('2026-12-03', 'PEMASUKAN', 1, 1850000.00, 'Penjualan pesanan grosir', 1),
+('2026-12-03', 'PENGELUARAN', 5, 450000.00, 'Bayar tagihan listrik dan PDAM', 1),
+('2026-12-04', 'PEMASUKAN', 1, 950000.00, 'Penjualan harian toko', 1),
+('2026-12-05', 'PENGELUARAN', 4, 2500000.00, 'Gaji 2 karyawan paruh waktu', 1),
+('2026-12-05', 'PEMASUKAN', 1, 2100000.00, 'Penjualan akhir pekan', 1);
