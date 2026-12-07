@@ -135,7 +135,6 @@ public class LaporanController {
         }
         return daftar;
     }
-
     private void isiParameter(PreparedStatement ps, LocalDate dari, LocalDate sampai, String jenis)
             throws SQLException {
         ps.setDate(1, Date.valueOf(dari));
