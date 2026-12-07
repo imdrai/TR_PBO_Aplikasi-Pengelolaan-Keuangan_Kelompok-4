@@ -255,9 +255,10 @@ public class FormKategori extends JFrame {
         btnUbah.setEnabled(false);
         btnHapus.setEnabled(false);
     }
-
+    
     private void tampilkanError(String pesan, SQLException ex) {
         JOptionPane.showMessageDialog(this, pesan + ":\n" + ex.getMessage(),
                 "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
     }
+    
 }
