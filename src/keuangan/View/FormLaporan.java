@@ -241,7 +241,6 @@ public class FormLaporan extends JFrame {
                     "Kesalahan", JOptionPane.ERROR_MESSAGE);
         }
     }
-
     private String csv(String teks) {
         if (teks == null) {
             return "";
