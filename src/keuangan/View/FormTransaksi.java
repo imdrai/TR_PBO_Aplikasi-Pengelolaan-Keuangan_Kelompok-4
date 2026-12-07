@@ -34,10 +34,7 @@ import keuangan.Controller.TransaksiController;
 import keuangan.Model.Kategori;
 import keuangan.Model.Transaksi;
 
-/**
- * CRUD Transaksi (pemasukan dan pengeluaran). Dibuat oleh Nayaka.
- * Dibuka dari Dashboard: new FormTransaksi().setVisible(true);
- */
+
 public class FormTransaksi extends JFrame {
 
     private final TransaksiController controller = new TransaksiController();
@@ -63,9 +60,9 @@ public class FormTransaksi extends JFrame {
     };
     private final JTable tabel = new JTable(model);
 
-    private List<Transaksi> dataTabel;                       // urutan sama dengan baris tabel
+    private List<Transaksi> dataTabel;          
     private final Map<Integer, String> namaKategori = new HashMap<>();
-    private boolean sedangIsiForm = false;                   // mencegah listener berjalan saat form diisi kode
+    private boolean sedangIsiForm = false;               
 
     public FormTransaksi() {
         super("Transaksi - Aplikasi Pengelolaan Keuangan");
@@ -74,7 +71,7 @@ public class FormTransaksi extends JFrame {
         pasangAksi();
         muatKategoriForm();
         muatTabel();
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);   // hanya menutup form ini, bukan seluruh aplikasi
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE); 
         setSize(900, 560);
         setLocationRelativeTo(null);
     }
@@ -164,8 +161,6 @@ public class FormTransaksi extends JFrame {
         });
     }
 
-    // ---------- Memuat data ----------
-
     private void muatKategoriForm() {
         try {
             List<Kategori> daftar = controller.getKategori((String) cbJenis.getSelectedItem());
@@ -198,7 +193,7 @@ public class FormTransaksi extends JFrame {
         }
     }
 
-    // ---------- Aksi CRUD ----------
+
 
     private void tambah() {
         Transaksi t = bacaForm();
@@ -261,9 +256,6 @@ public class FormTransaksi extends JFrame {
         }
     }
 
-    // ---------- Form ----------
-
-    // Membaca dan memvalidasi isian form. Mengembalikan null jika ada yang tidak valid.
     private Transaksi bacaForm() {
         Kategori kategori = (Kategori) cbKategori.getSelectedItem();
         if (kategori == null) {
@@ -338,7 +330,7 @@ public class FormTransaksi extends JFrame {
         } finally {
             sedangIsiForm = false;
         }
-        btnTambah.setEnabled(false);   // baris dipilih: mode ubah/hapus
+        btnTambah.setEnabled(false);  
         btnUbah.setEnabled(true);
         btnHapus.setEnabled(true);
     }
