@@ -85,7 +85,6 @@ public class KategoriController {
             }
         }
     }
-
     private Kategori bacaBaris(ResultSet rs) throws SQLException {
         Kategori k = new Kategori();
         k.setId(rs.getInt("id"));
