@@ -303,11 +303,11 @@ public class DashboardForm extends javax.swing.JFrame {
     }
 
     private void bukaKategori() {
-        belumTersedia("Kategori");
+        new FormKategori().setVisible(true);
     }
 
     private void bukaLaporan() {
-        belumTersedia("Laporan");
+        new FormLaporan().setVisible(true);
     }
 
     private void belumTersedia(String nama) {
