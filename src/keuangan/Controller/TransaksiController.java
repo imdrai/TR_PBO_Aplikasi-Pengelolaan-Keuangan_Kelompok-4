@@ -13,15 +13,13 @@ import keuangan.Model.Pemasukan;
 import keuangan.Model.Pengeluaran;
 import keuangan.Model.Transaksi;
 
-// CRUD transaksi (Nayaka). Semua query memakai PreparedStatement.
+
 public class TransaksiController {
 
-    // Polymorphism: objek yang dibuat Pemasukan atau Pengeluaran sesuai jenisnya.
     public static Transaksi buat(String jenis) {
         return "PEMASUKAN".equals(jenis) ? new Pemasukan() : new Pengeluaran();
     }
 
-    // READ: seluruh transaksi, terbaru di atas.
     public List<Transaksi> getSemua() throws SQLException {
         String sql = "SELECT id, tanggal, jenis, id_kategori, jumlah, keterangan, id_user "
                 + "FROM transaksi ORDER BY tanggal DESC, id DESC";
@@ -43,7 +41,6 @@ public class TransaksiController {
         return daftar;
     }
 
-    // CREATE
     public void tambah(Transaksi t) throws SQLException {
         String sql = "INSERT INTO transaksi (tanggal, jenis, id_kategori, jumlah, keterangan, id_user) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -64,7 +61,6 @@ public class TransaksiController {
         }
     }
 
-    // UPDATE (id_user tidak diubah: tetap pencatat awal)
     public void ubah(Transaksi t) throws SQLException {
         String sql = "UPDATE transaksi SET tanggal = ?, jenis = ?, id_kategori = ?, "
                 + "jumlah = ?, keterangan = ? WHERE id = ?";
@@ -79,8 +75,7 @@ public class TransaksiController {
             ps.executeUpdate();
         }
     }
-
-    // DELETE
+    
     public void hapus(int id) throws SQLException {
         String sql = "DELETE FROM transaksi WHERE id = ?";
         try (Connection conn = Koneksi.getConnection();
@@ -90,8 +85,7 @@ public class TransaksiController {
         }
     }
 
-    // Kategori untuk pilihan combo box. jenis = null berarti semua kategori.
-    // Hanya membaca; pengelolaan kategori (tambah/ubah/hapus) ada di bagian Abdi.
+
     public List<Kategori> getKategori(String jenis) throws SQLException {
         String sql = "SELECT id, nama, jenis FROM kategori"
                 + (jenis == null ? "" : " WHERE jenis = ?") + " ORDER BY nama";
