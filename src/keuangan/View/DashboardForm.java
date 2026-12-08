@@ -288,8 +288,8 @@ public class DashboardForm extends javax.swing.JFrame {
 
     
     private void bukaTransaksi() {
-        belumTersedia("Transaksi");
-    }
+    new FormTransaksi().setVisible(true);
+}
 
     private void bukaKategori() {
         new FormKategori().setVisible(true);
